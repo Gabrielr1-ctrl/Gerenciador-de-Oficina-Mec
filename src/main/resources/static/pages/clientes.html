@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Mecânica Reis</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <style>
+        .form-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+            max-width: 800px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--accent-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="dashboard.html" class="sidebar-logo">
+                Mecânica<span>Reis</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="nav-link">📊 Dashboard</a></li>
+                <li><a href="clientes.html" class="nav-link active">👥 Clientes</a></li>
+                <li><a href="veiculos.html" class="nav-link">🚗 Veículos</a></li>
+                <li><a href="servicos.html" class="nav-link">🔧 Serviços</a></li>
+                <li><a href="estoque.html" class="nav-link">📦 Estoque</a></li>
+                <li><a href="../index.html" data-logout class="nav-link" style="margin-top: auto; color: var(--danger);">🚪 Sair</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content"><div class="page-header"><h1 class="page-title">Cadastro de Clientes</h1><div class="header-actions"><span data-user></span></div></div><div id="page-error" class="notice error" role="alert" hidden></div><section class="form-section glass"><form id="cliente-form"><h2 class="section-title">Dados do Proprietário</h2><input type="hidden" id="registroId"><div class="form-group"><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" class="form-control" required maxlength="150"></div><div class="form-group"><label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" class="form-control" required maxlength="25"></div><div class="form-actions"><button class="btn btn-outline" type="reset">Limpar</button><button class="btn btn-primary" type="submit">Salvar</button></div></form></section><section class="panel"><div class="section-header"><h2>Clientes cadastrados</h2><input id="busca" type="search" class="form-control search-bar" placeholder="Buscar pelo nome" aria-label="Buscar clientes"></div><div class="table-container"><table><thead><tr><th>Nome</th><th>Telefone</th><th>Ações</th></tr></thead><tbody id="clientes-list"><tr><td colspan="3">Carregando...</td></tr></tbody></table></div></section></main>
+</div><div id="notifications" role="status" aria-live="polite"></div>
+<script defer src="../js/main.js"></script><script defer src="../js/clientes.js"></script></body></html>

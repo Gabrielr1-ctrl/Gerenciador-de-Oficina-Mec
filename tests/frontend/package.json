@@ -1,0 +1,1 @@
+{"name":"mecreis-interface-tests","private":true,"scripts":{"test":"node integration.cjs"},"devDependencies":{"jsdom":"26.1.0"}}

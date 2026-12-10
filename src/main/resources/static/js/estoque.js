@@ -1,0 +1,12 @@
+'use strict';
+MecReis.ready.then(user=>{if(!user)return;const M=MecReis,{$,api,all,escape:e,buttons:b}=M;let pecas=[];let catalogo=new Map();
+ async function load(){const [items,movimentos]=await Promise.all([all('/estoque/pecas?descricao='+encodeURIComponent($('busca').value.trim())),all('/estoque/movimentacoes')]);pecas=items;for(const p of items)catalogo.set(p.id,p.descricao);
+  M.rows('pecas-list',items,6,p=>`<tr><td>${e(p.codigo)}</td><td>${e(p.descricao)}</td><td>${e(p.categoria)}</td><td class="${p.estoqueBaixo?'low-stock':''}">${p.quantidade} un.${p.estoqueBaixo?'<span class="hint">Estoque baixo</span>':''}</td><td>${M.money(p.precoUnitario)}</td><td><div class="actions">${b(p.id,'entrada','+ Entrada','success')}${b(p.id,'saida','− Saída')}${b(p.id,'editar','Editar')}</div></td></tr>`);
+  M.rows('movimentos-list',movimentos.reverse(),6,m=>`<tr><td>${M.date(m.dataHora)}</td><td>${e(catalogo.get(m.pecaId)||('Peça #'+m.pecaId))}</td><td>${M.badge(m.tipo)}</td><td>${m.quantidade}</td><td>${e(m.observacao||'—')}</td><td>${m.servicoId??'—'}</td></tr>`);
+ }
+ $('peca-open').onclick=()=>{$('peca-form').reset();$('registroId').value='';M.open('peca-modal');};
+ M.form('peca-form',async form=>{const id=$('registroId').value;const d={codigo:$('codigo').value.trim(),descricao:$('descricao').value.trim(),categoria:$('categoria').value.trim(),estoqueMinimo:Number($('estoqueMinimo').value),precoUnitario:Number($('precoUnitario').value)};await api('/estoque/pecas'+(id?'/'+id:''),id?'PUT':'POST',d);M.close('peca-modal');form.reset();M.success(id?'Peça atualizada.':'Peça cadastrada. Registre uma entrada para adicionar saldo.');await load();});
+ M.delegate('pecas-list',async(action,id)=>{const p=pecas.find(p=>p.id===id);if(action==='editar'){$('registroId').value=id;for(const k of ['codigo','descricao','categoria','estoqueMinimo','precoUnitario'])$(k).value=p[k];M.open('peca-modal');}else{$('mov-form').reset();$('movPeca').value=id;$('movTipo').value=action==='entrada'?'ENTRADA':'SAIDA';$('mov-label').textContent=`${action==='entrada'?'Entrada':'Saída'} — ${p.descricao} (saldo: ${p.quantidade})`;M.open('mov-modal');}});
+ M.form('mov-form',async()=>{await api('/estoque/pecas/'+$('movPeca').value+'/movimentacoes','POST',{tipo:$('movTipo').value,quantidade:Number($('quantidade').value),observacao:$('observacao').value.trim()});M.close('mov-modal');M.success('Movimentação registrada.');await load();});
+ M.filter('busca',load);M.run(load);
+});

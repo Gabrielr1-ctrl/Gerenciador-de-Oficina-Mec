@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mecânica Reis</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <style>
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .icon-blue { background: rgba(59, 130, 246, 0.1); color: var(--accent-primary); }
+        .icon-green { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .icon-yellow { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .icon-red { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+
+        .recent-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--glass-border);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="sidebar-logo">
+            Mecânica<span>Reis</span>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html" class="nav-link active">📊 Dashboard</a></li>
+            <li><a href="clientes.html" class="nav-link">👥 Clientes</a></li>
+            <li><a href="veiculos.html" class="nav-link">🚗 Veículos</a></li>
+            <li><a href="servicos.html" class="nav-link">🔧 Serviços</a></li>
+            <li><a href="estoque.html" class="nav-link">📦 Estoque</a></li>
+            <li><a href="../index.html" data-logout class="nav-link" style="margin-top: auto; color: var(--danger);">🚪 Sair</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content"><div class="page-header"><h1 class="page-title">Visão Geral</h1><div class="header-actions"><button data-admin id="usuarios-open" class="btn btn-outline" hidden>Gerenciar acessos</button><span data-user></span></div></div><div id="page-error" class="notice error" role="alert" hidden></div><div class="dashboard-cards"><a class="stat-card glass" href="servicos.html"><span>Agendamentos hoje</span><strong class="stat-card-value" id="hoje">—</strong></a><a class="stat-card glass" href="servicos.html"><span>Serviços em andamento</span><strong class="stat-card-value" id="andamento">—</strong></a><a class="stat-card glass" href="servicos.html"><span>Serviços concluídos (mês)</span><strong class="stat-card-value" id="concluidos">—</strong></a><a class="stat-card glass" href="estoque.html"><span>Peças com estoque baixo</span><strong class="stat-card-value" id="baixo">—</strong></a></div><section class="panel"><h2>Próximos agendamentos</h2><div class="table-container"><table><thead><tr><th>Cliente</th><th>Veículo</th><th>Placa</th><th>Data e hora</th><th>Status</th></tr></thead><tbody id="agenda-list"><tr><td colspan="5">Carregando...</td></tr></tbody></table></div></section><dialog id="usuarios-modal"><div class="modal-header"><h2>Criar acesso ao sistema</h2><button type="button" class="modal-close" data-close aria-label="Fechar">×</button></div><form id="usuario-form"><div class="form-group"><label for="usuarioNome">Nome</label><input id="usuarioNome" name="usuarioNome" type="text" class="form-control" required maxlength="150"></div><div class="form-group"><label for="usuarioEmail">E-mail</label><input id="usuarioEmail" name="usuarioEmail" type="email" class="form-control" required maxlength="150"></div><div class="form-group"><label for="usuarioSenha">Senha inicial</label><input id="usuarioSenha" name="usuarioSenha" type="password" class="form-control" required minlength="12" maxlength="64" autocomplete="new-password"></div><div class="form-group"><label for="perfil">Perfil</label><select id="perfil" class="form-control"><option value="CLIENTE">Cliente</option><option value="MECANICO">Mecânico</option><option value="ADMIN">Administrador</option></select></div><div class="form-group"><label for="usuarioClienteId">Cliente vinculado</label><select id="usuarioClienteId" name="usuarioClienteId" class="form-control" required></select></div><button class="btn btn-primary" type="submit">Criar acesso</button></form></dialog></main>
+</div><div id="notifications" role="status" aria-live="polite"></div>
+<script defer src="../js/main.js"></script><script defer src="../js/dashboard.js"></script></body></html>

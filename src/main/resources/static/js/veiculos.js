@@ -1,0 +1,8 @@
+'use strict';
+MecReis.ready.then(user=>{if(!user)return;const M=MecReis,{$,api,all,escape:e,buttons:b}=M;let veiculos=[];
+  async function load(){veiculos=await all('/veiculos');M.rows('veiculos-list',veiculos,5,v=>`<tr><td>${e(v.clienteNome)}</td><td>${e(v.marca)} ${e(v.modelo)}</td><td>${e(v.placa)}</td><td>${v.ano}</td><td><div class="actions">${b(v.id,'editar','Editar')}${user.perfil==='ADMIN'?b(v.id,'excluir','Excluir','danger'):''}</div></td></tr>`);}
+  M.form('veiculo-form',async form=>{const id=$('registroId').value;await api('/veiculos'+(id?'/'+id:''),id?'PUT':'POST',{clienteId:Number($('clienteId').value),marca:$('marca').value.trim(),modelo:$('modelo').value.trim(),placa:$('placa').value.trim().toUpperCase(),ano:Number($('ano').value),obs:$('obs').value.trim()});form.reset();M.success(id?'Veículo atualizado.':'Veículo cadastrado.');await load();});
+  $('veiculo-form').addEventListener('reset',()=>{$('registroId').value='';$('clienteId').disabled=false;});
+  M.delegate('veiculos-list',async(action,id)=>{if(action==='editar'){const v=veiculos.find(v=>v.id===id);$('registroId').value=id;for(const k of ['clienteId','marca','modelo','placa','ano','obs'])$(k).value=v[k]??'';$('clienteId').disabled=true;$('marca').focus();}else if(confirm('Excluir este veículo? O histórico vinculado impede a exclusão.')){await api('/veiculos/'+id,'DELETE');await load();M.success('Veículo excluído.');}});
+  M.run(async()=>{const clientes=await all('/clientes');M.options('clienteId',clientes,c=>c.nome);if(!clientes.length)M.error(new Error('Cadastre um cliente antes de cadastrar veículos.'));await load();});
+});

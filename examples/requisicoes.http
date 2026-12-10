@@ -1,0 +1,73 @@
+# IntelliJ HTTP Client / extensão REST Client do VS Code.
+# Preencha as variáveis com suas credenciais locais e IDs retornados.
+@base = http://localhost:8080/api
+@email = admin@mecreis.local
+@senha = SUBSTITUA_PELA_SENHA_CONFIGURADA
+@clienteId = 1
+@veiculoId = 1
+@pecaId = 1
+@servicoId = 1
+
+### Verificar acesso
+GET {{base}}/auth/me
+Authorization: Basic {{email}} {{senha}}
+
+### Cadastrar cliente
+POST {{base}}/clientes
+Authorization: Basic {{email}} {{senha}}
+Content-Type: application/json
+
+{"nome":"João Silva","telefone":"35999999999"}
+
+### Cadastrar veículo
+POST {{base}}/veiculos
+Authorization: Basic {{email}} {{senha}}
+Content-Type: application/json
+
+{"clienteId":{{clienteId}},"marca":"Honda","modelo":"Civic","placa":"ABC-1234","ano":2020}
+
+### Cadastrar peça, inicialmente sem saldo
+POST {{base}}/estoque/pecas
+Authorization: Basic {{email}} {{senha}}
+Content-Type: application/json
+
+{"codigo":"P-001","descricao":"Filtro","categoria":"Filtros","estoqueMinimo":2,"precoUnitario":35.00}
+
+### Entrada de estoque
+POST {{base}}/estoque/pecas/{{pecaId}}/movimentacoes
+Authorization: Basic {{email}} {{senha}}
+Content-Type: application/json
+
+{"tipo":"ENTRADA","quantidade":10,"observacao":"Saldo inicial"}
+
+### Criar OS diretamente
+POST {{base}}/servicos
+Authorization: Basic {{email}} {{senha}}
+Content-Type: application/json
+
+{"veiculoId":{{veiculoId}},"descricao":"Troca de filtros","dataHora":"2026-12-01T14:00:00","valorMaoObra":100.00}
+
+### Consumir peça na OS
+POST {{base}}/servicos/{{servicoId}}/itens
+Authorization: Basic {{email}} {{senha}}
+Content-Type: application/json
+
+{"pecaId":{{pecaId}},"quantidade":1}
+
+### Iniciar serviço
+PATCH {{base}}/servicos/{{servicoId}}/status
+Authorization: Basic {{email}} {{senha}}
+Content-Type: application/json
+
+{"status":"EM_ANDAMENTO"}
+
+### Concluir serviço
+PATCH {{base}}/servicos/{{servicoId}}/status
+Authorization: Basic {{email}} {{senha}}
+Content-Type: application/json
+
+{"status":"CONCLUIDO"}
+
+### Dashboard
+GET {{base}}/dashboard
+Authorization: Basic {{email}} {{senha}}

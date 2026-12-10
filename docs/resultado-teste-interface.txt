@@ -1,0 +1,12 @@
+Abrindo /index.html
+Abrindo /pages/dashboard.html
+Abrindo /pages/clientes.html
+Abrindo /pages/veiculos.html
+Abrindo /pages/estoque.html
+Abrindo /pages/servicos.html
+Abrindo /pages/estoque.html
+Abrindo /pages/dashboard.html
+Abrindo /index.html
+Abrindo /pages/cliente-servicos.html
+PASS: formulários reais + API HTTP. Login, navegação com sessão, clientes (cadastro/edição), veículos, peças, entrada, saldo insuficiente, OS, consumo, total, conclusão, acesso de cliente, logout, histórico, solicitação/cancelamento e autorização.
+Sem senhas em Web Storage. Sem erros JavaScript detectados. Teste de DOM com jsdom; não valida renderização visual.

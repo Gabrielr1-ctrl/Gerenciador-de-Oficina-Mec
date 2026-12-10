@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços - Mecânica Reis</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <style>
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .services-list {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="sidebar-logo">
+            Mecânica<span>Reis</span>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html" class="nav-link">📊 Dashboard</a></li>
+            <li><a href="clientes.html" class="nav-link">👥 Clientes</a></li>
+            <li><a href="veiculos.html" class="nav-link">🚗 Veículos</a></li>
+            <li><a href="servicos.html" class="nav-link active">🔧 Serviços</a></li>
+            <li><a href="estoque.html" class="nav-link">📦 Estoque</a></li>
+            <li><a href="../index.html" data-logout class="nav-link" style="margin-top: auto; color: var(--danger);">🚪 Sair</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content"><div class="page-header"><h1 class="page-title">Gestão de Serviços</h1><div class="header-actions"><button id="agenda-open" class="btn btn-primary">+ Novo Agendamento</button><button id="os-open" class="btn btn-outline">+ Nova OS</button><span data-user></span></div></div><div id="page-error" class="notice error" role="alert" hidden></div><section class="panel"><h2>Solicitações e agendamentos</h2><div class="table-container"><table><thead><tr><th>Cliente / veículo</th><th>Data e hora</th><th>Descrição</th><th>Status</th><th>Ações</th></tr></thead><tbody id="agendamentos-list"><tr><td colspan="5">Carregando...</td></tr></tbody></table></div></section><section class="panel"><div class="section-header"><h2>Ordens de serviço</h2><select id="status-filter" class="form-control search-bar" aria-label="Filtrar por status"><option value="">Todos os status</option><option value="AGENDADO">Agendado</option><option value="EM_ANDAMENTO">Em andamento</option><option value="CONCLUIDO">Concluído</option><option value="CANCELADO">Cancelado</option></select></div><div class="table-container"><table><thead><tr><th>OS</th><th>Cliente / veículo</th><th>Mecânico</th><th>Data</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead><tbody id="servicos-list"><tr><td colspan="7">Carregando...</td></tr></tbody></table></div></section><dialog id="agendamento-modal"><div class="modal-header"><h2>Novo agendamento</h2><button type="button" class="modal-close" data-close aria-label="Fechar">×</button></div><form id="agendamento-form"><div class="form-group"><label for="veiculoId">Veículo cadastrado</label><select id="veiculoId" name="veiculoId" class="form-control" required></select></div><div class="form-group"><label for="dataHora">Data e hora</label><input id="dataHora" name="dataHora" type="datetime-local" class="form-control" required></div><div class="form-group"><label for="descricao">Problema ou serviço</label><textarea id="descricao" class="form-control" required maxlength="2000"></textarea></div><button type="submit" class="btn btn-primary">Enviar agendamento</button></form></dialog><dialog id="os-modal"><div class="modal-header"><h2>Ordem de serviço</h2><button type="button" class="modal-close" data-close aria-label="Fechar">×</button></div><form id="os-form"><div class="form-group"><label for="osVeiculo">Veículo</label><select id="osVeiculo" name="osVeiculo" class="form-control" required></select></div><div class="form-group"><label for="mecanicoId">Mecânico (opcional)</label><select id="mecanicoId" name="mecanicoId" class="form-control" required></select></div><div class="form-group"><label for="osData">Data e hora</label><input id="osData" name="osData" type="datetime-local" class="form-control" required></div><div class="form-group"><label for="osDescricao">Descrição</label><textarea id="osDescricao" class="form-control" required maxlength="2000"></textarea></div><div class="form-group"><label for="valorMaoObra">Mão de obra (R$)</label><input id="valorMaoObra" name="valorMaoObra" type="number" class="form-control" required min="0" step="0.01" value="0"></div><button type="submit" class="btn btn-primary">Salvar ordem de serviço</button></form></dialog><dialog id="detalhe-modal"><div class="modal-header"><h2>Detalhes da ordem de serviço</h2><button type="button" class="modal-close" data-close aria-label="Fechar">×</button></div><div id="os-detalhe"></div></dialog></main>
+</div><div id="notifications" role="status" aria-live="polite"></div>
+<script defer src="../js/main.js"></script><script defer src="../js/servicos.js"></script></body></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Serviços - Mecânica Reis</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <style>
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .services-list {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar Exclusiva do Cliente -->
+    <aside class="sidebar">
+        <a href="#" class="sidebar-logo">
+            Mecânica<span>Reis</span>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="cliente-servicos.html" class="nav-link active">📅 Meus Serviços</a></li>
+            <li><a href="../index.html" data-logout class="nav-link" style="margin-top: auto; color: var(--danger);">🚪 Sair</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content"><div class="page-header"><h1 class="page-title">Meus Serviços</h1><div class="header-actions"><button id="agenda-open" class="btn btn-primary">+ Solicitar Agendamento</button><span data-user></span></div></div><div id="page-error" class="notice error" role="alert" hidden></div><section class="panel"><h2>Meus veículos</h2><div id="meus-veiculos">Carregando...</div></section><section class="panel"><h2>Meus agendamentos</h2><div class="table-container"><table><thead><tr><th>Veículo</th><th>Data e hora</th><th>Descrição</th><th>Status</th><th>Ações</th></tr></thead><tbody id="agendamentos-list"><tr><td colspan="5">Carregando...</td></tr></tbody></table></div></section><section class="panel"><h2>Histórico de serviços</h2><div class="table-container"><table><thead><tr><th>OS</th><th>Veículo</th><th>Data</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody id="servicos-list"><tr><td colspan="6">Carregando...</td></tr></tbody></table></div></section><dialog id="agendamento-modal"><div class="modal-header"><h2>Solicitar agendamento</h2><button type="button" class="modal-close" data-close aria-label="Fechar">×</button></div><form id="agendamento-form"><div class="form-group"><label for="veiculoId">Veículo cadastrado</label><select id="veiculoId" name="veiculoId" class="form-control" required></select></div><div class="form-group"><label for="dataHora">Data e hora</label><input id="dataHora" name="dataHora" type="datetime-local" class="form-control" required></div><div class="form-group"><label for="descricao">Problema ou serviço</label><textarea id="descricao" class="form-control" required maxlength="2000"></textarea></div><button type="submit" class="btn btn-primary">Enviar agendamento</button></form></dialog><dialog id="detalhe-modal"><div class="modal-header"><h2>Detalhes do serviço</h2><button type="button" class="modal-close" data-close aria-label="Fechar">×</button></div><div id="os-detalhe"></div></dialog></main>
+</div><div id="notifications" role="status" aria-live="polite"></div>
+<script defer src="../js/main.js"></script><script defer src="../js/servicos.js"></script></body></html>
